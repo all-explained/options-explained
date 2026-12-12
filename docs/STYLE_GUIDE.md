@@ -230,6 +230,20 @@ import { Quiz, NumericQuiz } from '../../components/ui/Quiz';
 - Put a short "Try this" prompt after each widget, telling the reader what to do with it.
 - In MDX, write a literal dollar sign as `\$`, because `$…$` is math. Never write `\$` inside math.
 
+### The course pane
+
+Every page has the course contents on the left (`CourseNav.astro`, mounted in `BaseLayout.astro`): «About this
+course», then the parts with their chapters. A «Contents» button in the header shows or hides it.
+
+- The list comes from `parts` in `src/data/curriculum.ts`; never copy it by hand. The part of the current page starts
+  open, and the current page has `aria-current="page"`.
+- On a wide screen (over 960px) it is a column and starts open; the browser remembers if the reader closed it. On a
+  phone it is a drawer over the page and always starts closed. The backdrop, Esc, or a tap on a link closes it.
+- The state is `data-pane="open"` or `"closed"` on `<html>`. `src/lib/pane.ts` holds the rule, and the inline script in
+  `BaseLayout.astro` applies it before first paint.
+- Figures measure their width with a `ResizeObserver`, so they redraw when the pane opens or closes. Do not fix widths
+  in pixels in a new page.
+
 ## 6. Quizzes
 
 - Mostly multiple choice. Use a numeric answer with a tolerance when computing something is the point.
